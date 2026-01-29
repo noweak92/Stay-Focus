@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stay Focus</title>
+  <meta name="description" content="10 phrases par jour. Zéro distraction. Discipline réelle." />
+  <style>
+    :root{
+      --bg:#000;
+      --panel:#0b0b0b;
+      --text:#fff;
+      --muted:#b9b9b9;
+      --line:rgba(255,255,255,.18);
+      --shadow: 0 20px 60px rgba(0,0,0,.65);
+      --radius:24px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(900px 420px at 70% 10%, rgba(255,255,255,.06), transparent 60%),
+                  radial-gradient(700px 360px at 15% 0%, rgba(255,255,255,.04), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 90px}
+    .nav{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:8px 0 30px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.3px}
+    .dot{width:10px;height:10px;border-radius:999px;background:#fff; opacity:.9}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 16px; border:1px solid var(--line); border-radius:999px;
+      background: rgba(255,255,255,.04);
+      transition:.15s ease;
+    }
+    .btn:hover{transform:translateY(-1px); background: rgba(255,255,255,.06)}
+    .hero{display:grid; grid-template-columns: 1.2fr .8fr; gap:26px; align-items:center}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .heroText{padding:34px}
+    h1{margin:0 0 10px; font-size:46px; line-height:1.05}
+    .sub{margin:0 0 18px; color:var(--muted); font-size:18px; line-height:1.5}
+    .pillRow{display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 22px}
+    .pill{
+      padding:10px 12px; border-radius:999px; border:1px solid var(--line);
+      color:var(--muted); background: rgba(0,0,0,.25); font-size:13px;
+    }
+    .ctaRow{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+    .primary{
+      background:#fff; color:#000; border-color:#fff; font-weight:700;
+      padding:13px 18px;
+    }
+    .primary:hover{background:#f2f2f2}
+    .note{color:var(--muted); font-size:13px}
+    .phone{
+      padding:18px;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .mock{
+      width:100%;
+      max-width:320px;
+      aspect-ratio: 9 / 19.5;
+      border-radius: 36px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: #000;
+      position:relative;
+      overflow:hidden;
+      box-shadow: 0 25px 80px rgba(0,0,0,.7);
+    }
+    .mock::before{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(800px 500px at 60% 10%, rgba(255,255,255,.08), transparent 60%),
+                  radial-gradient(600px 380px at 20% 0%, rgba(255,255,255,.06), transparent 60%);
+      pointer-events:none;
+    }
+    .mockTop{
+      position:absolute; top:18px; left:18px; right:18px;
+      display:flex; justify-content:center; font-weight:700; letter-spacing:.6px;
+      opacity:.95;
+    }
+    .mockMid{
+      position:absolute; left:18px; right:18px; top:42%;
+      transform:translateY(-50%);
+      text-align:center;
+      font-size:18px;
+      color:#fff;
+      line-height:1.4;
+      padding:0 10px;
+    }
+    .mockBottom{
+      position:absolute; left:18px; right:18px; bottom:18px;
+      display:flex; justify-content:space-between; color:rgba(255,255,255,.55); font-size:12px;
+    }
+    .section{margin-top:26px; padding:26px}
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+    .mini{padding:18px; border-radius:20px; border:1px solid var(--line); background: rgba(0,0,0,.25)}
+    .mini h3{margin:0 0 8px; font-size:14px}
+    .mini p{margin:0; color:var(--muted); font-size:13px; line-height:1.5}
+    .split{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    .price{
+      display:flex; flex-direction:column; gap:10px;
+      padding:22px;
+    }
+    .big{font-size:34px; font-weight:800}
+    .faq{display:grid; gap:10px}
+    details{border:1px solid var(--line); border-radius:18px; padding:14px 16px; background: rgba(0,0,0,.25)}
+    summary{cursor:pointer; font-weight:700}
+    details p{margin:10px 0 0; color:var(--muted); font-size:13px; line-height:1.5}
+    .footer{margin-top:26px; color:rgba(255,255,255,.45); font-size:12px; text-align:center}
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      h1{font-size:40px}
+      .grid{grid-template-columns:1fr}
+      .split{grid-template-columns:1fr}
+      .mock{max-width:360px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand"><span class="dot"></span> Stay Focus</div>
+      <a class="btn" href="#download">Télécharger</a>
+    </div>
+
+    <div class="hero">
+      <div class="card heroText">
+        <h1>Reprends le contrôle.</h1>
+        <p class="sub">10 phrases par jour. Zéro distraction. Discipline réelle.</p>
+
+        <div class="pillRow">
+          <div class="pill">Swipe vertical</div>
+          <div class="pill">10 / jour</div>
+          <div class="pill">Blocage serveur</div>
+          <div class="pill">Sans compte</div>
+        </div>
+
+        <div class="ctaRow" id="download">
+          <a class="btn primary" href="#">Télécharger sur l’App Store</a>
+          <span class="note">Prends Stay Focus au sérieux, et ta vie change.</span>
+        </div>
+      </div>
+
+      <div class="card phone">
+        <div class="mock" aria-label="Mock iPhone">
+          <div class="mockTop">Stay Focus</div>
+          <div class="mockMid">
+            Tu sais déjà ce que tu dois faire.<br/>
+            Fais-le. À ton rythme, mais fais-le.
+          </div>
+          <div class="mockBottom">
+            <span>— Stay Focus</span>
+            <span>10/jour</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card section">
+      <div class="grid">
+        <div class="mini">
+          <h3>Minimaliste. Sérieux.</h3>
+          <p>Pas de dopamine. Pas de “feed”. Juste toi et l’essentiel.</p>
+        </div>
+        <div class="mini">
+          <h3>Impact ciblé</h3>
+          <p>Tu choisis tes catégories. Les phrases suivent un sens cohérent.</p>
+        </div>
+        <div class="mini">
+          <h3>Action immédiate</h3>
+          <p>Après 10 phrases, tu retournes à ta vraie vie. C’est le but.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card section">
+      <div class="split">
+        <div class="mini">
+          <h3>Comment ça marche</h3>
+          <p>Choisis tes objectifs → choisis tes catégories → swipe vertical → 10 phrases → fin de session → blocage serveur jusqu’au prochain cycle.</p>
+        </div>
+        <div class="mini">
+          <h3>Pour qui ?</h3>
+          <p>Pour ceux qui en ont assez de procrastiner et veulent devenir la version d’eux-mêmes qu’ils visualisent.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card section">
+      <div class="split">
+        <div class="price mini">
+          <div class="big">3,49 € / mois</div>
+          <div class="pill">24h d’essai gratuit</div>
+          <div class="pill">Renouvellement automatique</div>
+          <a class="btn primary" href="#">Commencer</a>
+          <div class="note">Annulation possible à tout moment via iOS.</div>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Est-ce que l’app fonctionne sans compte ?</summary>
+            <p>Oui. Identifiant anonyme côté serveur. Pas d’usage marketing.</p>
+          </details>
+          <details>
+            <summary>Pourquoi 10 phrases par jour ?</summary>
+            <p>Parce que Stay Focus ne remplace pas l’action. Elle déclenche le mouvement, puis te renvoie à ta vie.</p>
+          </details>
+          <details>
+            <summary>Et si je reviens trop vite ?</summary>
+            <p>Écran “retour trop rapide” + timer. Blocage serveur strict.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      © Stay Focus — Discipline mentale. <br/>
+      (Liens légaux à ajouter : Confidentialité / CGU)
+    </div>
+  </div>
+</body>
+</html>
